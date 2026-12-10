@@ -1,35 +1,61 @@
 package sumdu.edu.ua.actors;
 
 import sumdu.edu.ua.subject.Subject;
-
 import java.util.ArrayList;
 
 public class Student extends Person {
-    int id;
-    static int nextId=0;
-    String groupId;
-    String studId;
-    public ArrayList<Subject> subs;
+
+    protected int id;
+    //private static int nextId = 0;
+
+    protected String groupId;
+    private int studId;
+    protected ArrayList<Subject> subs;
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public Student(String name) {
-        super(name);
-        this.id = ++nextId;
-        subs = new ArrayList<>();
+        if(name.length()<3||name.length()>20){throw new IllegalArgumentException("Less then 3 or more then 20 will cause exception");}
+        else{
+            this.name = name;}
+
+        //this.id = ++nextId;
+        this.studId = this.id;
+        this.subs = new ArrayList<>();
     }
 
-    public Student(Student stud) {
-        super(stud.getName());
-        this.id = ++nextId;
-        this.groupId = stud.groupId;
-        this.studId = stud.studId;
+    public Student(Student student) {
+        this.name = student.name;
+
+        //this.id = ++nextId;
+        this.groupId = student.groupId;
+        this.studId = student.studId;
         this.subs = new ArrayList<>();
-        this.subs.addAll(stud.subs);
+
+        for (Subject subject : student.subs) {
+            this.subs.add(new Subject(subject));
+        }
     }
-    public String getStudId() {
+
+    public ArrayList<Subject> getSubs() {
+        return subs;
+    }
+
+    public void setSubs(ArrayList<Subject> subs) {
+        this.subs = subs;
+    }
+
+    public int getStudId() {
         return studId;
     }
 
-    public void setStudId(String studId) {
+    public void setStudId(int studId) {
         this.studId = studId;
     }
 
@@ -41,13 +67,25 @@ public class Student extends Person {
         this.groupId = groupId;
     }
 
+
+    @Override
+    public void introduceYourself() {
+        System.out.println(this.toString());
+    }
+
     @Override
     public String toString() {
         return "Student{" +
                 "id=" + id +
-                ", groupId='" + groupId + '\'' +
-                ", studId='" + studId + '\'' +
                 ", name='" + name + '\'' +
+                ", groupId='" + groupId + '\'' +
+                ", studId=" + studId +
+                ", subjects=" + subs +
                 '}';
+    }
+
+    @Override
+    public int compareTo(Person o) {
+        return this.name.compareToIgnoreCase(o.name);
     }
 }

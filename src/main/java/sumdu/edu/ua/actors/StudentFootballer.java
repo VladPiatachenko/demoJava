@@ -9,7 +9,15 @@ public class StudentFootballer extends Student {
         this.ball = attribute;
     }
 
-    void runningWorkout(){
+    public String getBall() {
+        return ball;
+    }
+
+    public void setBall(String ball) {
+        this.ball = ball;
+    }
+
+    public void runningWorkout(){
         System.out.println(name+" went running laps");
     }
 
@@ -19,7 +27,6 @@ public class StudentFootballer extends Student {
                 "ball='" + ball + '\'' +
                 ", id=" + id +
                 ", groupId='" + groupId + '\'' +
-                ", studId='" + studId + '\'' +
                 ", subs=" + subs +
                 ", name='" + name + '\'' +
                 '}';

@@ -1,19 +1,12 @@
 package sumdu.edu.ua.actors;
 
-public class Person {
+public abstract class Person implements Comparable<Person>{
     String name;
 
     public Person() {
     }
 
-    public Person(String name) {
-        if(name.length()<3||name.length()>20){throw new IllegalArgumentException("Less then 3 or more then 20 will cause exception");}
-        else{
-        this.name = name;
-    }
-    }
-
-    public String getName() {
+     public String getName() {
         return name;
     }
 
@@ -32,4 +25,5 @@ public class Person {
                 "name='" + name + '\'' +
                 '}';
     }
+    public abstract void introduceYourself();
 }

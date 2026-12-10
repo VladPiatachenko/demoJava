@@ -9,6 +9,14 @@ public class StudentOrientirer extends Student {
         this.compas = sport;
     }
 
+    public String getCompas() {
+        return compas;
+    }
+
+    public void setCompas(String compas) {
+        this.compas = compas;
+    }
+
     public void checkMap(){
         System.out.println(name+" lost in woods");
     }
@@ -19,7 +27,6 @@ public class StudentOrientirer extends Student {
                 "compas='" + compas + '\'' +
                 ", name='" + name + '\'' +
                 ", subs=" + subs +
-                ", studId='" + studId + '\'' +
                 ", groupId='" + groupId + '\'' +
                 ", id=" + id +
                 '}';
