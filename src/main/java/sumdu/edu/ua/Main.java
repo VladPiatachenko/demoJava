@@ -21,42 +21,49 @@ public class Main {
 
 
     public static void main(String[] args) throws SQLException, IOException {
-           try(Connection connection = Database.getConnection();
-                 Scanner scanner=new Scanner(System.in)){
-                 Database.init(connection);
-                 System.out.println("Connected!");
+        try(Connection connection = Database.getConnection();
+            Scanner scanner=new Scanner(System.in)) {
+            Database.init(connection);
+            System.out.println("Connected!");
 
-                 StudentDAO dao = new StudentDAO(connection);
+            StudentDAO dao = new StudentDAO(connection);
 
-                // dao.createTable();
+            // dao.createTable();
 
-               if (dao.findAll().isEmpty()) {
+            if (dao.findAll().isEmpty()) {
 
-                   Student s1 = new Student("Jon Snow");
-                   s1.setStudId(123);
-                   s1.setGroupId("watch");
-                   dao.save(s1);
+                Student s1 = new Student("Jon Snow");
+                s1.setStudId(123);
+                s1.setGroupId("watch");
+                dao.save(s1);
 
-                   Student s2 = new Student("Harry Potter");
-                   s2.setStudId(42);
-                   s2.setGroupId("wizard");
-                   dao.save(s2);
+                Student s2 = new StudentFootballer("Harry Potter","Snitch");
+                s2.setStudId(42);
+                s2.setGroupId("wizard");
+                dao.save(s2);
 
-                   Student s3 = new Student("Bilbo Baggins");
-                   s3.setStudId(35);
-                   s3.setGroupId("hobbit");
-                   dao.save(s3);
+                Student s3 = new StudentOrientirer("Bilbo Baggins","The One Ring");
+                s3.setStudId(35);
+                s3.setGroupId("hobbit");
+                dao.save(s3);
 
-                   Student s4 = new Student("bilbo baggins");
-                   s4.setStudId(35);
-                   s4.setGroupId("hobbit");
-                   dao.save(s4);
-               }
+                Student s4 = new Student("bilbo baggins");
+                s4.setStudId(35);
+                s4.setGroupId("hobbit");
+                dao.save(s4);
+            }
 
 
-               University.printStudents(dao.findAll());
-               System.out.println("~~~~~~~~~~~~~~~");
-               University.printSortedStudents(dao.findAll());
+            University.printStudents(dao.findAll());
+            System.out.println("~~~~~~~~StudId:~~~~~~~");
+            //University.printSortedStudents(dao.findAll());
+
+            University.sortByStudId(dao.findAll());
+            System.out.println("~~~~~~~~~GroupId:~~~~~~");
+            University.sortByGroupId(dao.findAll());
+
+
+
+        }
     }
-}
 }

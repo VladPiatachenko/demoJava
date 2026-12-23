@@ -86,6 +86,6 @@ public class Student extends Person {
 
     @Override
     public int compareTo(Person o) {
-        return this.name.compareToIgnoreCase(o.name);
+        return o.name.compareTo(this.name);
     }
 }

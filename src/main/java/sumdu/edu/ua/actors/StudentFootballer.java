@@ -20,15 +20,16 @@ public class StudentFootballer extends Student {
     public void runningWorkout(){
         System.out.println(name+" went running laps");
     }
-
+/*
     @Override
     public String toString() {
         return "StudentFootballer{" +
                 "ball='" + ball + '\'' +
                 ", id=" + id +
                 ", groupId='" + groupId + '\'' +
+                ", StudId='" + getStudId() + '\'' +
                 ", subs=" + subs +
                 ", name='" + name + '\'' +
                 '}';
-    }
+    }*/
 }

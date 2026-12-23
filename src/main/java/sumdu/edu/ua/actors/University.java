@@ -19,6 +19,25 @@ public class University {
     ArrayList<Student> students;
     public University() {}
 
+    public static void sortByStudId(List<Student> students){
+        Comparator<Student> cmp = (o1, o2) -> Integer.compare(o2.getStudId(),o1.getStudId());
+        students.sort(cmp);
+        printStudents(students);
+    }
+
+    public static void sortByGroupId(List<Student> students){
+        /*Comparator<Student> cmp = new Comparator<Student>() {
+
+            @Override
+            public int compare(Student o1, Student o2) {
+                return o1.getGroupId().compareTo(o2.getGroupId());
+            }
+        };*/
+        students.sort((o1, o2) -> o1.getGroupId().compareTo(o2.getGroupId()));
+        printStudents(students);
+
+    }
+
     public List<Student> generateStudents(int count) {
         this.students=new ArrayList<Student>();
         for (int i = 0; i < count; i++) {

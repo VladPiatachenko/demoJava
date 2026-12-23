@@ -20,15 +20,16 @@ public class StudentOrientirer extends Student {
     public void checkMap(){
         System.out.println(name+" lost in woods");
     }
-
+/*
     @Override
     public String toString() {
         return "StudentOrientirer{" +
                 "compas='" + compas + '\'' +
                 ", name='" + name + '\'' +
                 ", subs=" + subs +
+                ", StudId='" + getStudId() + '\'' +
                 ", groupId='" + groupId + '\'' +
                 ", id=" + id +
                 '}';
-    }
+    }*/
 }
