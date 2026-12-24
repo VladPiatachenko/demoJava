@@ -1,9 +1,11 @@
 package sumdu.edu.ua.actors;
 
+import sumdu.edu.ua.Identifiable;
 import sumdu.edu.ua.subject.Subject;
 import java.util.ArrayList;
+import java.util.UUID;
 
-public class Student extends Person {
+public class Student extends Person implements Identifiable {
 
     protected int id;
     //private static int nextId = 0;
@@ -11,6 +13,14 @@ public class Student extends Person {
     protected String groupId;
     private int studId;
     protected ArrayList<Subject> subs;
+    private UUID uuid = UUID.randomUUID();
+    int age;
+
+    public Student(int i, String name, int age) {
+        this.id = i;
+        this.name=name;
+        this.age=age;
+    }
 
     public int getId() {
         return id;
@@ -87,5 +97,20 @@ public class Student extends Person {
     @Override
     public int compareTo(Person o) {
         return o.name.compareTo(this.name);
+    }
+
+    public UUID getUuid() {
+        return uuid;
+    }
+    public void setUuid(UUID uuid) {
+        this.uuid = uuid;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
     }
 }

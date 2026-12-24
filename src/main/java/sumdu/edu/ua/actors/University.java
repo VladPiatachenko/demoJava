@@ -5,6 +5,8 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import org.apache.commons.lang3.RandomStringUtils;
 import sumdu.edu.ua.enums.Syllabus;
+import sumdu.edu.ua.exception.DoublicateInCollectionException;
+import sumdu.edu.ua.exception.MissingObjectUpdateException;
 import sumdu.edu.ua.subject.Subject;
 
 import java.io.FileReader;
@@ -12,12 +14,15 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.*;
+import java.util.logging.Logger;
 
 public class University {
+    Logger logger = Logger.getLogger(University.class.getName());
     String name;
     static final Random random = new Random();
-    ArrayList<Student> students;
+    protected ArrayList<Student> students;
     public University() {}
+    static int nextID=0;
 
     public static void sortByStudId(List<Student> students){
         Comparator<Student> cmp = (o1, o2) -> Integer.compare(o2.getStudId(),o1.getStudId());
@@ -38,7 +43,18 @@ public class University {
 
     }
 
+    public boolean insertStudent(int index, Student stud){
+        if(!this.students.contains(stud)) {
+            this.students.add(index,stud);
+        return true;}
+
+        return false;
+    }
+
     public List<Student> generateStudents(int count) {
+
+        logger.info("Genetation initiated for "+count+" students");
+
         this.students=new ArrayList<Student>();
         for (int i = 0; i < count; i++) {
 
@@ -55,6 +71,7 @@ public class University {
 
             student.setGroupId("KN-" + (random.nextInt(3) + 1));
             student.setSubs(generateSubjects());
+            student.setId(nextID++);
 
             this.students.add(student);
         }
@@ -147,7 +164,9 @@ public class University {
             gson.toJson(this.students, writer);
             writer.close(); }
         catch (IOException e) {
-            System.out.println("Помилка запису: " + e.getMessage()); }
+            System.out.println("Помилка запису: " + e.getMessage());
+            logger.warning(e.getMessage());
+    }
     }
 
     public ArrayList<Student> loadFromJson(String fileName) {
@@ -168,5 +187,58 @@ public class University {
             System.out.println("Помилка обробки JSON: " + e.getMessage());
         }
         return sutds;
+    }
+
+    public boolean add(Student student) {
+        if (this.students.contains(student)) {
+            return false;
+        }
+
+        return this.students.add(student);
+    }
+
+
+
+
+
+    public boolean update(Student existingStudent, Student newStudent) throws DoublicateInCollectionException, MissingObjectUpdateException {
+        int index = this.students.indexOf(existingStudent);
+
+        if (index == -1) {
+            logger.warning("Object is not found:"+existingStudent);
+                throw new MissingObjectUpdateException("No object in collection to update"+existingStudent.toString());
+            //return false;
+        }
+
+        if (!existingStudent.equals(newStudent)
+                && this.students.contains(newStudent)) {
+            logger.warning("Upd on list failed: doublicate object in collection:"+newStudent.toString());
+            throw new DoublicateInCollectionException("Upd on list failed: doublicate object in collection");
+
+        }
+
+        this.students.set(index, newStudent);
+        logger.info("Updated student: "+newStudent);
+        return true;
+    }
+
+
+
+
+
+
+
+    public boolean delete(Student student) {
+        return students.remove(student);
+    }
+
+    public void printDebug(){
+        for (Student student : this.students) {
+            System.out.println(student);
+        }
+    }
+
+    public List<Student> getStudents() {
+        return Collections.unmodifiableList(students);
     }
 }

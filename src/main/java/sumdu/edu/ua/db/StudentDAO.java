@@ -1,4 +1,4 @@
-package sumdu.edu.ua;
+package sumdu.edu.ua.db;
 
 import sumdu.edu.ua.actors.Student;
 import sumdu.edu.ua.actors.StudentFootballer;
@@ -7,6 +7,7 @@ import sumdu.edu.ua.actors.StudentOrientirer;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class StudentDAO {
 
@@ -38,10 +39,10 @@ public class StudentDAO {
     public void save(Student std) throws SQLException {
 
         String sql = """
-                     INSERT INTO STUDENTS
-                     (STUD_ID, NAME, GROUP_ID, STUDENT_TYPE, BALL,COMPAS)
-                     VALUES(?,?,?,?,?,?)
-                """;
+        INSERT INTO STUDENTS
+        (STUD_ID, NAME, GROUP_ID, STUDENT_TYPE, BALL, COMPAS, UUID)
+        VALUES(?,?,?,?,?,?,?)
+        """;
         String type = "STUDENT";
         String ball = null;
         String compass =null;
@@ -66,6 +67,7 @@ public class StudentDAO {
             ps.setString(4,type);
             ps.setString(5,ball);
             ps.setString(6,compass);
+            ps.setObject(7, std.getUuid());
 
             ps.executeUpdate();
         }
@@ -111,8 +113,28 @@ public class StudentDAO {
         st.setId(rs.getInt("ID"));
         st.setStudId(rs.getInt("STUD_ID"));
         st.setGroupId(rs.getString("GROUP_ID"));
+        st.setUuid(rs.getObject("UUID", UUID.class));
 
         return st;
+    }
+
+    public Student findByUuid(UUID uuid) throws SQLException {
+
+        String sql = "SELECT * FROM STUDENTS WHERE UUID = ?";
+
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+
+            ps.setObject(1, uuid);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+                    return mapData(rs);
+                }
+            }
+        }
+
+        return null;
     }
 }
 
